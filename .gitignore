@@ -1,0 +1,12 @@
+# top secret!
+.env
+
+
+/.venv/
+
+# cache
+__pycache__/
+*.pyc
+
+# Mac bullshit
+.DS_Store
