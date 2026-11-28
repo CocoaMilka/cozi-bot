@@ -1,6 +1,8 @@
 # top secret!
 .env
 
+# local state
+*.json
 
 /.venv/
 
