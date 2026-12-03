@@ -37,8 +37,8 @@ class BookClub(commands.Cog):
 		self.reading_announcement.cancel()
 
 	@commands.command()
-	async def reading(self, ctx, status: str):
-		match status:
+	async def reading(self, ctx, command: str, command_2: int = None):
+		match command:
 			case "pause":
 				self.status["paused"] = True
 				self.save_status()
@@ -47,8 +47,23 @@ class BookClub(commands.Cog):
 				self.status["paused"] = False
 				self.save_status()
 				await ctx.send("Reading scheduel resumed!")
+			case "book":
+				await ctx.send(f"We are currently reading: {self.book['title']}!")
+			case "set_chapter":
+				if command_2 is None:
+					await ctx.send("Please specify a chapter!")
+					return
+				if not 0 <= command_2 < len(self.book["chapters"]):
+					await ctx.send("Invalid chapter for this book!")
+					return
+				
+				self.status["chapter_index"] = command_2
+				self.save_status()
+				
+				chapter = self.book["chapters"][command_2]
+				await ctx.send(f"We are now reading: Chapter {chapter['number']}: {chapter['title']}")
 			case _:
-				await ctx.send(f"Unknown command: {status}")
+				await ctx.send(f"Unknown command: {command}")
 	
 	# Task is executed at 8am daily
 	@tasks.loop(time=time(8, 0, tzinfo=ZoneInfo("Europe/Berlin")))
